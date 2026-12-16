@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Горячая доставка</title>
+<meta name="claude:search" content="Мультяшная 3D-игра с открытым миром про курьера пиццы в городе Пальмоград. Играется на компьютере и на телефоне боком, с джойстиком и кнопками руля. Сюжетные миссии с озвученными сценами на русском, банды, погони полиции, ограбления магазинов, доставка пиццы, заказы, магазины оружия и одежды, дом героя и сохранения. Похоже на криминальные экшен-игры с открытым городом, но в ярком низкополигональном стиле.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load">Строим Пальмоград…</div>
+<div id="hud" class="hide"><div id="money">$0</div><div class="bar" id="hp"><i></i></div><div class="bar hide" id="arm"><i></i></div><div id="weap">Кулаки</div></div>
+<div id="right" class="hide"><canvas id="mini" width="180" height="180"></canvas><div id="stars"></div><div id="wdesc" class="hide"></div></div>
+<div id="timer" class="hide"></div>
+<div id="cross" class="hide"></div>
+<div id="prompt" class="hide"></div>
+<div id="prog" class="hide"><div id="progt">Кассир складывает деньги</div><div class="bar"><i></i></div></div>
+<div id="obj" class="hide"></div>
+<div id="toasts"></div>
+<div id="big" class="hide"><h2 id="bigt"></h2><p id="bigs"></p></div>
+<div id="hit"></div>
+<div class="lb" id="lbt"></div><div class="lb" id="lbb"></div>
+<div id="sub" class="hide"></div>
+<div id="skiphint">Пробел — дальше · Enter — пропустить сцену</div>
+<div id="fade"></div>
+<div id="touch"><div id="joyz"></div><div id="lookz"></div><div id="joyb"><div id="joyk"></div></div>
+ <div class="tb" id="tFire"></div><div class="tb car" id="tLeft"></div><div class="tb car" id="tRight"></div><div class="tb car" id="tGas"></div><div class="tb car" id="tBrake"></div><div class="tb car" id="tTrick"></div><div class="tb car" id="tCarMenu"></div><div class="tb" id="tJump"></div><div class="tb" id="tCar"></div><div class="tb" id="tAct"></div><div class="tb" id="tWeap"></div><div class="tb" id="tCloth"></div><div class="tb" id="tMap"></div><div class="tb" id="tPause"></div></div>
+<div id="drvMode"></div><div id="wheelie" class="hide"></div>
+<button class="btn alt" id="skipBtn">Пропустить ›</button>
+<div id="rotate"><i></i>Поверни телефон боком</div>
+
+<div id="menu" class="screen hide"><div class="wrap">
+  <h1>ГОРЯЧАЯ<br>ДОСТАВКА</h1>
+  <div class="tag">Курьер пиццы. Банда Воронов. Город Пальмоград.</div>
+  <button class="btn" id="bNew">Новая игра</button>
+  <button class="btn" id="bCont">Продолжить</button>
+  <button class="btn alt" id="bHelp">Управление</button>
+</div></div>
+
+<div id="help" class="screen hide"><div class="card">
+  <h3>Управление</h3>
+  <p class="sub">На компьютере кликни по игре, чтобы мышка крутила камеру. На телефоне: левый палец — джойстик, правый — камера, справа кнопки. Держи телефон боком. В машине: стрелки слева — руль, зелёная педаль — газ, красная — тормоз, синяя — ручник для дрифта (или вилли в режиме «Вилли»). Кнопка с ползунками в углу — меню машины: режим езды, оружие, карта, пауза.</p>
+  <div class="keys">
+    <b>W A S D</b><span>ходить / ехать</span>
+    <b>Shift</b><span>бежать</span>
+    <b>Пробел</b><span>прыжок, в машине — ручник (занос)</span>
+    <b>Shift в машине</b><span>вилли (в режиме «Вилли»)</span>
+    <b>V</b><span>меню машины: режим езды, оружие, карта</span>
+    <b>Мышь</b><span>камера (или стрелки ← →)</span>
+    <b>ЛКМ</b><span>стрелять / бить</span>
+    <b>1 2 3 4</b><span>кулаки, пистолет, автомат, дробовик</span>
+    <b>E</b><span>сесть в машину / выйти</span>
+    <b>F</b><span>войти / выйти через дверь, действие внутри</span>
+    <b>C (держать 5 сек)</b><span>переодеться (только пешком)</span>
+    <b>M</b><span>большая карта</span>
+    <b>Esc</b><span>пауза</span>
+  </div>
+  <p class="sub" style="margin-top:12px">Полиция ищет тебя, только если кто-то из прохожих увидел и позвонил. Она запоминает твою одежду и машину. Переоденься в «Модном Еноте» или смени машину — и тебя будет сложнее узнать.</p>
+  <button class="btn" id="bHelpOk">Понятно</button>
+</div></div>
+
+<div id="pause" class="screen hide"><div class="card">
+  <h3>Пауза</h3>
+  <p class="sub" id="pinfo"></p>
+  <button class="btn" id="bRes">Продолжить</button>
+  <button class="btn alt" id="bSave">Сохранить игру</button>
+  <button class="btn alt" id="bVoice">Голоса: вкл</button>
+  <button class="btn alt hide" id="bTilt">Руль наклоном: выкл</button>
+  <button class="btn alt" id="bHelp2">Управление</button>
+  <button class="btn alt" id="bMenu">Главное меню</button>
+</div></div>
+
+<div id="panel" class="screen hide"><div class="card">
+  <h3 id="pt"></h3><p class="sub" id="ps"></p>
+  <div id="pl"></div>
+  <button class="btn alt" id="pclose" style="margin-top:14px">Выйти (Esc)</button>
+</div></div>
+
+<div id="bigmap" class="screen hide"><canvas id="bmc" width="800" height="800"></canvas></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
